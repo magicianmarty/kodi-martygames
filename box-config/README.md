@@ -142,6 +142,20 @@ If you want a filter, try a cheap one and measure the same way - the
 `GameLoop` thread's CPU over five seconds is a good proxy for frames actually
 emulated.
 
+## patches/ -> `/storage/.kodi/addons/<addon>/`
+
+Changes to installed add-ons. An update of the add-on silently removes them.
+
+**script.tubecast-screen-id-secret.patch** (TubeCast 1.5.0+matrix.1): casting
+YouTube from a phone stopped working in December 2026. The box still showed up
+in the cast list and accepted the launch, but never connected, and Kodi logged
+no error. YouTube had begun answering `bind` and `register_pairing_code` with
+403 `Invalid or missing screen id secret`. The patch asks for the secret when
+generating the screen id and sends it on every later call.
+
+Apply from the add-on's directory with `patch -p1`, then restart Kodi. The
+original of the file on the box is `/storage/backup/tubecast-app.py.orig`.
+
 ## Joystick driver must be udev, not linux
 
 `addon_data/peripheral.joystick/settings.xml` → `driver_linux` was `1`. That
